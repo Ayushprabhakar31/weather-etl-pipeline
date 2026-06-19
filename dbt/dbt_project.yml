@@ -1,0 +1,18 @@
+name: weather_analytics
+version: '1.0.0'
+config-version: 2
+
+profile: weather_analytics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  weather_analytics:
+    staging:
+      materialized: view
+      schema: STAGING
+    marts:
+      materialized: incremental
+      schema: MARTS

@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ANALYTICS_DB
+    schema: RAW
+    tables:
+      - name: weather_readings
+        description: Raw hourly weather ingested from OpenWeatherMap API
+        columns:
+          - name: CITY
+            description: City name
+            tests: [not_null]
+          - name: RECORDED_AT
+            description: UTC timestamp of the weather observation
+            tests: [not_null]
+          - name: TEMPERATURE_C
+            description: Air temperature in Celsius
+            tests: [not_null]
+
+models:
+  - name: stg_weather_readings
+    description: Cleaned and validated weather readings
+    columns:
+      - name: city
+        tests: [not_null]
+      - name: recorded_at
+        tests: [not_null]
+      - name: temperature_c
+        tests: [not_null]
+      - name: humidity_pct
+        tests:
+          - accepted_range:
+              min_value: 0
+              max_value: 100

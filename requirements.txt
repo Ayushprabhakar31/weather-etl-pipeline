@@ -1,0 +1,11 @@
+apache-airflow==2.8.1
+apache-airflow-providers-snowflake==5.3.0
+apache-airflow-providers-http==4.7.0
+dbt-snowflake==1.7.2
+pandas==2.1.4
+requests==2.31.0
+python-dotenv==1.0.0
+pydantic==2.5.3
+loguru==0.7.2
+pytest==7.4.4
+pytest-mock==3.12.0
